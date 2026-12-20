@@ -40,6 +40,9 @@ class _CardsListScreenState extends State<CardsListScreen> {
       // TODO 12: delete the document of this card from CardsDb.cards,
       //          wait for Firestore, then: if (!mounted) return;
       //          and the message 'נמחק'
+      await CardsDb.cards.doc(card.id).delete();
+if (!mounted) return;
+_showMessage('נמחק');
     } on FirebaseException catch (e) {
       if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
@@ -103,10 +106,15 @@ class _CardsListScreenState extends State<CardsListScreen> {
                               title: Text(card.name),
                               subtitle: Text(card.job),
                               onTap: () {
+                                Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => CardScreen(card: card)),
+);
                                 // TODO 7: open CardScreen with this card
                               },
                               onLongPress: () {
                                 // TODO 11: ask to delete this card
+                                _askDelete(card);
                               },
                             ),
                         ],
