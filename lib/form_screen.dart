@@ -53,6 +53,12 @@ class _FormScreenState extends State<FormScreen> {
         // TODO 2: make a copy of card with the id of doc: saved
         // TODO 3: if (!mounted) return; then: message 'נשמר בענן',
         //         _clearForm(), and open CardScreen with saved
+        final doc = await CardsDb.cards.add(data);
+final saved = card.withId(doc.id);
+if (!mounted) return;
+_showMessage('נשמר בענן');
+_clearForm();
+Navigator.push(context, MaterialPageRoute(builder: (context) => CardScreen(card: saved)));
       } else {
         // ===== Update =====
         // TODO 10: update the document of widget.editing! with card.toMap(),
